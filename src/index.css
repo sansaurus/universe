@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF8F0;
+  --color-blush: #F8DDE3;
+  --color-rose: #D99AA7;
+  --color-brown: #92766B;
+  /* A deeper shade of the soft brown, so small text stays readable. */
+  --color-cocoa: #5C443B;
+
+  --font-hand: "Caveat Variable", cursive;
+  --font-body: "Nunito Variable", system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 30px -12px rgb(146 118 107 / 0.35);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-cream font-body text-cocoa antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brown);
+    outline-offset: 4px;
+  }
+}
+
+/* Paper: soft blush washes plus a fine grain, no image files needed. */
+.paper {
+  background-color: var(--color-cream);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .57 0 0 0 0 .46 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 0% 0%, rgb(248 221 227 / 0.75), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgb(248 221 227 / 0.65), transparent 55%);
+}
+
+/* A strip of washi tape. */
+.tape {
+  background: repeating-linear-gradient(45deg, rgb(217 154 167 / 0.55) 0 6px, rgb(248 221 227 / 0.8) 6px 12px);
+}
